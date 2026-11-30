@@ -1,29 +1,33 @@
-
 /* ==========================================================================
-   INDUSTRIAL PROCESS REPORT — STYLESHEET
-   Estilo corporativo industrial (Siemens / SAP) y motor de impresión A4 única
+   INDUSTRIAL PROCESS REPORT — EXECUTIVE WEB-APP STYLESHEET
+   Estética moderna tipo Web-App Ejecutiva + Moldes sin rebordes + A4 única
    ========================================================================== */
 
-/* Variables de tema corporativo */
 :root {
-  --primary-navy: #0f2d52;
-  --primary-dark: #091b33;
-  --secondary-blue: #1a4f89;
-  --accent-blue: #0284c7;
-  --border-color: #cbd5e1;
-  --border-dark: #94a3b8;
-  --bg-page: #e2e8f0;
-  --bg-sheet: #ffffff;
-  --bg-alt: #f8fafc;
-  --bg-header-band: #f1f5f9;
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --focus-ring: #0284c7;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --slate: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --bg-app: #eef2f6;
+  --accent: #0284c7;
+  --accent-deep: #0369a1;
+  --accent-soft: #e0f2fe;
+  --tile-bg: #fffcf7;
+  --tile-border: #1e293b;
+  --ok-text: #166534;
+  --ok-bg: #dcfce7;
+  --warn-text: #92400e;
+  --warn-bg: #fef3c7;
+  --bad-text: #991b1b;
+  --bad-bg: #fee2e2;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Reset y Base */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -31,16 +35,19 @@
 }
 
 html, body {
-  background-color: var(--bg-page);
-  color: var(--text-main);
+  background-color: var(--bg-app);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(32, 20, 2, 0.87), transparent 32%),
+    radial-gradient(circle at 88% 4%, rgba(19, 12, 1, 0.87), transparent 28%);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 13px;
-  line-height: 1.35;
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
 
 /* --------------------------------------------------------------------------
-   BARRA SUPERIOR DE ACCIONES (SOLO PANTALLA)
+   BARRA SUPERIOR TIPO WEB-APP (SOLO PANTALLA)
    -------------------------------------------------------------------------- */
 .top-action-bar {
   position: sticky;
@@ -50,133 +57,185 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  background-color: var(--primary-dark);
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(10px);
   color: #ffffff;
-  padding: 0.6rem 1.5rem;
-  border-bottom: 3px solid var(--accent-blue);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 0.65rem 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .brand-logo {
   display: block;
-  width: min(300px, 55vw);
-  height: 56px;
+  width: min(240px, 48vw);
+  height: 44px;
   object-fit: contain;
   object-position: left center;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
 }
 
 .actions-zone {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
-/* Botones de acción */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  padding: 0.45rem 0.85rem;
-  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.52rem 1.1rem;
+  border-radius: 7px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.15s ease-in-out;
+  transition: all 0.16s ease;
   white-space: nowrap;
 }
 
 .btn-primary {
-  background-color: var(--accent-blue);
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
   color: #ffffff;
-  border-color: #0284c7;
+  border-color: rgba(125, 211, 252, 0.4);
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
 }
 
 .btn-primary:hover {
-  background-color: #0369a1;
+  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  transform: translateY(-1px);
 }
 
 /* --------------------------------------------------------------------------
-   HOJA PRINCIPAL DEL INFORME (PANTALLA)
+   CONTENEDOR PRINCIPAL DE LA APP WEB
    -------------------------------------------------------------------------- */
 .report-sheet {
-  max-width: 1240px;
-  margin: 1.25rem auto 2.5rem;
-  background-color: var(--bg-sheet);
-  border: none;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-  padding: 1.25rem;
+  max-width: 1320px;
+  margin: 1.35rem auto 2.75rem;
+  padding: 0 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 1rem;
 }
 
-/* 1. ENCABEZADO GENERAL */
+/* --------------------------------------------------------------------------
+   1. ENCABEZADO EJECUTIVO TIPO DASHBOARD
+   -------------------------------------------------------------------------- */
 .report-header {
-  border: 1px solid var(--border-dark);
-  background-color: var(--bg-sheet);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
 }
 
 .header-main-title {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.4rem 0.75rem;
-  background-color: var(--primary-navy);
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: #ffffff;
-  border-bottom: 2px solid var(--accent-blue);
 }
 
 .company-logo-text {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
 }
 
 .logo-symbol {
-  color: var(--accent-blue);
-  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.65rem;
 }
 
 .sheet-title {
-  font-size: 0.95rem;
+  font-size: 1.02rem;
   font-weight: 800;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.06em;
   text-align: center;
 }
 
 .sheet-subtitle {
-  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
   font-weight: 600;
-  color: #94a3b8;
-  letter-spacing: 0.4px;
+  color: #7dd3fc;
+  letter-spacing: 0.08em;
 }
 
 .header-metadata-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.15fr 1.2fr 1.2fr 0.95fr 1.2fr;
-  gap: 0.35rem;
-  padding: 0.35rem 0.5rem;
-  background-color: var(--bg-header-band);
+  grid-template-columns: 0.95fr 1.1fr 1.2fr 1.25fr 1.3fr 0.85fr;
+  gap: 0.65rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--surface);
 }
 
 .meta-field {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 
 .meta-field label {
-  font-size: 0.63rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
   font-weight: 700;
-  color: var(--primary-navy);
-  letter-spacing: 0.3px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -185,79 +244,97 @@ html, body {
 .meta-field input,
 .meta-field select {
   font-family: var(--font-sans);
-  font-size: calc(0.8rem + 1pt);
-  font-weight: 600;
-  color: var(--text-main);
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  padding: 0.25rem 0.45rem;
-  height: 28px;
-  border-radius: 2px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--line-strong);
+  padding: 0.3rem 0.6rem;
+  height: 34px;
+  border-radius: 6px;
   outline: none;
-  transition: border-color 0.15s;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.meta-field input:hover,
+.meta-field select:hover {
+  border-color: #94a3b8;
 }
 
 .meta-field input:focus,
 .meta-field select:focus {
-  border-color: var(--focus-ring);
-  box-shadow: 0 0 0 1px var(--focus-ring);
+  background-color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
 }
 
 /* --------------------------------------------------------------------------
-   ESTRUCTURA DE SECTORES
+   TARJETAS EJECUTIVAS DE SECTOR (ESTILO WEB-APP)
    -------------------------------------------------------------------------- */
 .sector-block {
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-sheet);
-  border-radius: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.045);
 }
 
 .sector-title-bar {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  background-color: var(--secondary-blue);
-  color: #ffffff;
-  padding: 0.3rem 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sector-title-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .sector-number {
-  background-color: #ffffff;
-  color: var(--primary-navy);
+  font-family: var(--font-mono);
+  background: var(--ink);
+  color: #ffffff;
   font-size: 0.7rem;
-  font-weight: 800;
-  width: 18px;
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 2px;
+  font-weight: 700;
+  padding: 0.18rem 0.48rem;
+  border-radius: 5px;
+  letter-spacing: 0.05em;
 }
 
 .sector-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--ink);
 }
 
 .sector-tagline {
-  font-size: 0.68rem;
-  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--muted);
   margin-left: auto;
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
-/* Inputs generales */
+/* Inputs generales estilo Web-App */
 input[type="number"],
 input[type="text"],
 textarea {
   font-family: var(--font-sans);
-  color: var(--text-main);
+  color: var(--ink);
   background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
   outline: none;
-  transition: border-color 0.15s;
+  transition: all 0.15s ease;
 }
 
 input[type="number"] {
@@ -265,9 +342,11 @@ input[type="number"] {
   font-variant-numeric: tabular-nums;
   text-align: center;
   padding: 0.2rem 0.35rem;
-  height: 24px;
-  font-size: calc(0.8rem + 1pt);
+  height: 28px;
+  font-size: 0.92rem;
+  font-weight: 700;
   width: 100%;
+  -moz-appearance: textfield;
 }
 
 input[type="number"]::-webkit-inner-spin-button,
@@ -276,285 +355,860 @@ input[type="number"]::-webkit-outer-spin-button {
   margin: 0;
 }
 
-input[type="number"] {
-  -moz-appearance: textfield;
-}
-
 input {
   text-align: center;
 }
 
 input:focus,
 textarea:focus {
-  border-color: var(--focus-ring);
-  box-shadow: 0 0 0 1px var(--focus-ring);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+@media screen {
+  .report-sheet input.has-value,
+  .report-sheet select.has-value,
+  .report-sheet textarea.has-value {
+    border-color: #38bdf8;
+    background-color: #f0f9ff;
+  }
 }
 
 textarea {
   width: 100%;
   resize: vertical;
-  padding: 0.3rem 0.45rem;
-  font-size: 0.78rem;
-  line-height: 1.3;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+label em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 /* --------------------------------------------------------------------------
-   SECTOR 1: PRENSAS (PRENSA 1 Y PRENSA 2 COMPARATIVO SIMULTÁNEO)
+   SELECTOR VISUAL DE FORMATO Y MATRIZ (3 MOLDES vs 4 MOLDES)
+   -------------------------------------------------------------------------- */
+.format-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--surface-subtle);
+  padding: 0.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+}
+
+.format-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--slate);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.format-pill em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.format-pill:hover {
+  color: var(--ink);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.format-pill.is-active {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+}
+
+.format-pill.is-active em {
+  color: #93c5fd;
+}
+
+.glyph {
+  display: inline-grid;
+  gap: 1.5px;
+  padding: 1.5px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.glyph i {
+  display: block;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.glyph-3 {
+  grid-template-columns: repeat(3, 4px);
+}
+.glyph-3 i {
+  width: 4px;
+  height: 7px;
+}
+
+.glyph-4-rect {
+  grid-template-columns: repeat(2, 6px);
+}
+.glyph-4-rect i {
+  width: 6px;
+  height: 4px;
+}
+
+.glyph-4-sq {
+  grid-template-columns: repeat(2, 5px);
+}
+.glyph-4-sq i {
+  width: 5px;
+  height: 5px;
+}
+
+.sector-format-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.24rem 0.65rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 1px solid #bae6fd;
+  color: var(--accent-deep);
+}
+
+/* --------------------------------------------------------------------------
+   SECTOR 01: PRENSAS Y MOLDES SIN REBORDES (CUADRADOS PUROS IDENTIFICABLES)
    -------------------------------------------------------------------------- */
 .prensas-dual-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.65rem;
-  padding: 0.45rem;
-  background-color: var(--bg-alt);
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-subtle);
 }
 
 .prensa-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  padding: 0.4rem;
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.prensa-header {
+  background: var(--ink);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  border-radius: 7px;
+}
+
+.prensa-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prensa-code,
+.station-code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  letter-spacing: 0.05em;
+}
+
+.prensa-header h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.prensa-live-meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+/* Grilla de moldes: 3 moldes en fila (45x45) o 4 moldes (33x45 y 33x33) */
+.moldes-grid {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.25rem 0.15rem;
+}
+
+.moldes-grid.molds-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.moldes-grid.molds-3 .mold-4-only {
+  display: none;
+}
+
+.moldes-grid.molds-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.15rem;
+  max-width: 470px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.moldes-grid.molds-4 .mold-4-only {
+  display: flex;
+}
+
+/* MOLDE SIN REBORDE EXTERIOR: solo etiqueta superior + el cuadrado puro de la pieza */
+.mold-card {
+  min-width: 0;
+  border: none !important;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent !important;
+  box-shadow: none !important;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-.prensa-header {
-  background-color: var(--primary-navy);
-  color: #ffffff;
-  text-align: center;
-  padding: 0.25rem 0.4rem;
-  border-radius: 2px;
-}
-
-.prensa-header h4 {
-  font-size: 0.85rem;
+.mold-card legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0 0 0.25rem 0;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
+  text-align: center;
 }
 
-.moldes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.mold-name {
+  display: inline-flex;
+  align-items: center;
   gap: 0.3rem;
 }
 
-.mold-card {
-  min-width: 0;
-  border: none;
-  padding: 0;
-  margin: 0;
-  background-color: transparent;
-  display: flex;
-  flex-direction: column;
+.mold-delta {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.06rem 0.38rem;
+  border-radius: 999px;
 }
 
-.mold-card legend {
-  padding: 0 0 0.18rem 0;
-  color: var(--primary-navy);
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-align: center;
-  letter-spacing: 0.4px;
-  width: 100%;
-}
-
-.mold-diagram {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr) minmax(0, 1.15fr);
-  grid-template-rows: 27px 1fr 27px;
-  min-height: 155px;
-  border: 1px solid var(--border-dark);
-  background-color: #ffffff;
-}
-
-.mold-corner {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0.1rem;
-  min-width: 0;
-  padding: 0.1rem;
-  background-color: transparent;
-}
-
-.mold-corner span {
+.mold-delta:empty {
   display: none;
 }
 
-.mold-diagram::after {
-  grid-area: 3 / 2;
-  align-self: end;
-  justify-self: center;
-  margin-bottom: 2px;
-  color: var(--primary-navy);
-  content: "↓";
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1;
+.mold-delta.ok {
+  background: var(--ok-bg);
+  color: var(--ok-text);
 }
 
-.mold-corner input,
-.mold-center input {
-  width: 100%;
+.mold-delta.warn {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.mold-delta.bad {
+  background: var(--bad-bg);
+  color: var(--bad-text);
+}
+
+/* EL CUADRADO DEL MOLDE: 1 solo contorno limpio, cuadrado geométrico e identificable */
+.mold-diagram {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr auto;
+  aspect-ratio: 1 / 1;
+  min-height: 172px;
+  padding: 8px;
+  background-color: var(--tile-bg);
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 50% 50%;
+  background-position: center center;
+  border: 2.5px solid var(--tile-border);
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mold-diagram:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* Cuando el formato es 33x45, el molde adopta proporción rectangular sutil */
+.report-sheet[data-shape="rect"] .mold-diagram {
+  aspect-ratio: 4 / 3.4;
+  min-height: 148px;
+}
+
+.moldes-grid.molds-4 .mold-diagram {
+  min-height: 148px;
+}
+
+/* Esquinas del cuadrado (E1, E2, E3, E4) limpias sin recuadros extra */
+.mold-corner {
+  position: relative;
+  z-index: 1;
+  display: flex;
   min-width: 0;
-  height: 26px;
-  padding: 0.1rem 0.15rem;
-  font-size: 1.05rem;
-  font-weight: 800;
-  text-align: center;
-  border: 1px solid var(--border-color);
-  border-radius: 2px;
 }
 
 .corner-top-left {
   grid-area: 1 / 1;
+  align-self: start;
 }
 
 .corner-top-right {
   grid-area: 1 / 3;
-  align-items: flex-end;
-  text-align: right;
+  align-self: start;
 }
 
 .corner-bottom-left {
   grid-area: 3 / 1;
-  justify-content: flex-end;
+  align-self: end;
 }
 
 .corner-bottom-right {
   grid-area: 3 / 3;
-  align-items: flex-end;
-  justify-content: flex-end;
-  text-align: right;
+  align-self: end;
 }
 
-.mold-center {
-  grid-area: 2 / 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  gap: 0.25rem;
+.mold-corner input {
+  width: 100%;
   min-width: 0;
-  padding: 0.2rem 0.15rem;
-  background-color: #f8fafc;
+  height: 30px;
+  padding: 0.1rem 0.15rem;
+  font-size: 1.08rem;
+  font-weight: 800;
   text-align: center;
+  background: #ffffff;
+  border: 1.5px solid #475569;
+  border-radius: 5px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
-.mold-center label {
+/* Centro del cuadrado: PESO y RX limpios, sin reborde contenedor */
+.mold-center {
+  position: relative;
+  z-index: 1;
+  grid-area: 2 / 2;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
-  font-size: 0.72rem;
+  justify-content: center;
+  gap: 0.32rem;
+  padding: 0.15rem 0.2rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.core-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.core-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   font-weight: 800;
-  color: #334155;
+  color: var(--slate);
+  letter-spacing: 0.06em;
+  line-height: 1;
 }
 
 .mold-center input[type="number"] {
-  height: 26px;
-  padding: 0.1rem 0.2rem;
+  height: 29px;
+  padding: 0.08rem 0.2rem;
   font-size: 1.05rem;
   font-weight: 800;
+  border: 1.5px solid #64748b;
+  border-radius: 5px;
+  background: #ffffff;
+}
+
+/* Flecha limpia de dirección de salida en la base del cuadrado */
+.mold-arrow {
+  grid-area: 3 / 2;
+  align-self: end;
+  justify-self: center;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+
+/* Parámetros Generales de Prensa */
+.general-params-block {
+  border: 1px solid var(--line);
+  background-color: var(--surface-subtle);
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+}
+
+.sub-block-title {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--slate);
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.params-inline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.param-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.35rem 0.45rem;
+}
+
+.param-item label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--slate);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sector-prensa-notes {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  margin: 0 0.45rem 0.45rem;
-  padding: 0.4rem;
-  border: 1px solid var(--border-color);
-  background-color: #f8fafc;
+  gap: 0.28rem;
+  margin: 0 1.25rem 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: var(--surface);
 }
 
 .sector-prensa-notes label {
-  color: var(--primary-navy);
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--slate);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
 }
 
 .sector-prensa-notes textarea {
-  min-height: 48px;
+  min-height: 46px;
 }
 
-@media screen and (max-width: 760px) {
-  .top-action-bar {
-    flex-wrap: wrap;
-    padding: 0.6rem 1rem;
-  }
+/* --------------------------------------------------------------------------
+   SECTOR 02: SECADERO (GRÁFICA EJECUTIVA + 10 QUEMADORES + CICLO)
+   -------------------------------------------------------------------------- */
+.secadero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-subtle);
+}
 
-  .brand-logo {
-    width: min(190px, 45vw);
-    height: auto;
-    max-height: 42px;
-  }
+.secadero-curve-panel {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
 
-  .actions-zone {
-    margin-left: auto;
-  }
+.secadero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.45rem;
+}
 
-  .header-main-title {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    padding: 0.3rem 0.5rem;
-  }
+.curve-title-block {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
 
-  .sheet-title {
-    text-align: left;
-    font-size: 0.8rem;
-  }
+.sub-block-title-inline {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
 
-  .sheet-subtitle {
-    font-size: 0.6rem;
-  }
+.curve-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--muted);
+}
 
+.legend-line-real {
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.legend-line-ref {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed #94a3b8;
+}
+
+.secadero-kpis {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sec-kpi {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  padding: 0.14rem 0.48rem;
+}
+
+.sec-kpi strong {
+  color: var(--ink);
+  font-weight: 800;
+  margin-left: 0.2rem;
+}
+
+.dryer-chart-box {
+  width: 100%;
+  height: 136px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+#dryer-curve-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.burners-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding-left: 34px;
+  padding-right: 12px;
+}
+
+.burner-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.28rem 0.2rem;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-subtle);
+  min-width: 0;
+  transition: border-color 0.15s;
+}
+
+.burner-cell.zone-center {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.burner-zone-tag {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.burner-cell.zone-center .burner-zone-tag {
+  color: var(--accent-deep);
+}
+
+.burner-id {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.burner-cell input[type="number"] {
+  width: 100%;
+  height: 26px;
+  padding: 0.08rem 0.1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.secadero-cycle-panel {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.secadero-cycle-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.secadero-obs-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  margin-top: 0.2rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.secadero-obs-box label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--slate);
+  text-transform: uppercase;
+}
+
+.secadero-obs-box textarea {
+  flex: 1;
+  min-height: 54px;
+  resize: none;
+}
+
+/* --------------------------------------------------------------------------
+   SECTORES 03 (ESMALTADO), 04 (DECORADO) Y 05 (ENTRADA DE HORNOS)
+   -------------------------------------------------------------------------- */
+.esmaltado-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-subtle);
+}
+
+.decorado-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.35fr);
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-subtle);
+}
+
+.hornos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-subtle);
+}
+
+.material-card,
+.horno-params-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.material-header {
+  background-color: var(--ink);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 6px;
+}
+
+.material-header h4 {
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.material-fields,
+.horno-fields-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+  height: 100%;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
+.field-row label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--slate);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.field-row input {
+  flex: 0 0 84px;
+  width: 84px;
+  max-width: 84px;
+  height: 28px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.sector-side-notes {
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sector-side-notes label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--slate);
+  letter-spacing: 0.05em;
+}
+
+.sector-side-notes textarea {
+  flex: 1;
+  min-height: 74px;
+  resize: none;
+}
+
+/* --------------------------------------------------------------------------
+   PIE DE HOJA
+   -------------------------------------------------------------------------- */
+.sheet-footer {
+  padding: 0.5rem 0.5rem 0.2rem;
+}
+
+.footer-timestamp {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE PANTALLA (TABLET Y CELULAR)
+   -------------------------------------------------------------------------- */
+@media screen {
+  html, body {
+    overflow-x: hidden;
+  }
+}
+
+@media screen and (max-width: 960px) {
   .header-metadata-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.35rem;
-    padding: 0.35rem 0.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .meta-field {
-    min-width: 0;
-  }
-
-  .meta-field input,
-  .meta-field select {
-    width: 100%;
-    min-width: 0;
-    height: 32px;
-    font-size: 0.85rem;
-  }
-
-  .report-sheet {
-    margin: 0.5rem auto;
-    padding: 0.5rem;
-    gap: 0.45rem;
-  }
-
-  .prensas-dual-container {
+  .prensas-dual-container,
+  .secadero-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .moldes-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.3rem;
-  }
-
-  .params-inline-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.3rem;
-  }
-
-  .esmaltado-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
-    padding: 0.35rem;
-  }
-
+  .esmaltado-grid,
   .decorado-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
-    padding: 0.35rem;
   }
 
   .esmaltado-grid .sector-side-notes,
@@ -562,703 +1216,575 @@ textarea {
     grid-column: 1 / -1;
   }
 
-  .hornos-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.4rem;
-    padding: 0.35rem;
+  .burners-grid {
+    padding-left: 0;
+    padding-right: 0;
   }
+}
 
-  .field-row input,
-  .esmaltado-grid .field-row input,
-  .decorado-grid .field-row input {
-    flex: 0 0 80px;
-    width: 80px;
-    max-width: 80px;
-    height: 30px;
-    font-size: 1rem;
-  }
-
-  .horno-params-card .field-row label {
-    min-width: auto;
-  }
-
-  .sector-title-bar {
-    padding: 0.3rem 0.5rem;
-  }
-
-  .sector-title {
-    font-size: 0.8rem;
-  }
-
-  .sector-tagline {
-    font-size: 0.55rem;
-  }
-
-  .sheet-footer {
-    grid-template-columns: 1fr;
+@media screen and (max-width: 720px) {
+  .top-action-bar {
+    padding: 0.55rem 0.9rem;
     gap: 0.5rem;
   }
-}
 
-@media screen and (min-width: 761px) {
-  .sector-esmaltado .esmaltado-grid {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 1fr)
-      minmax(0, 1fr)
-      minmax(0, 1.4fr);
+  .brand-logo {
+    width: auto;
+    max-width: 48vw;
+    height: 34px;
   }
 
-  .sector-decorado .decorado-grid {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 1fr)
-      minmax(0, 1.15fr)
-      minmax(0, 1.35fr);
+  .btn {
+    padding: 0.45rem 0.78rem;
+    font-size: 0.75rem;
   }
 
-  .sector-hornos .hornos-grid {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 1.8fr);
-  }
-}
-
-/* Tablas industriales */
-.industrial-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.76rem;
-}
-
-.industrial-table th,
-.industrial-table td {
-  border: 1px solid var(--border-color);
-  padding: 0.15rem 0.35rem;
-}
-
-.industrial-table thead th {
-  background-color: #1e3a5f;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.7rem;
-  text-align: center;
-}
-
-.industrial-table tbody tr:nth-child(even) {
-  background-color: #f8fafc;
-}
-
-.industrial-table td.param-label {
-  font-weight: 600;
-  color: var(--text-muted);
-  width: 46%;
-  font-size: 0.74rem;
-  background-color: #f1f5f9;
-}
-
-.col-molde {
-  width: 18%;
-  text-align: center;
-}
-
-/* Parámetros Generales de Prensa */
-.general-params-block {
-  border: 1px solid var(--border-color);
-  background-color: #f8fafc;
-  padding: 0.35rem 0.45rem;
-  border-radius: 2px;
-}
-
-.sub-block-title {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: var(--primary-navy);
-  margin-bottom: 0.25rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  border-bottom: 1px dashed var(--border-dark);
-  padding-bottom: 0.15rem;
-}
-
-.params-inline-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.35rem;
-}
-
-.param-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.param-item label {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.notes-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.notes-block label {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--primary-navy);
-}
-
-.notes-block textarea {
-  height: 38px;
-  resize: none;
-}
-
-/* --------------------------------------------------------------------------
-   SECTOR 2: ESMALTADO
-   -------------------------------------------------------------------------- */
-.esmaltado-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 0.65rem;
-  padding: 0.45rem;
-  background-color: var(--bg-alt);
-}
-
-.material-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  padding: 0.35rem 0.45rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.material-header {
-  background-color: var(--primary-navy);
-  color: #ffffff;
-  text-align: center;
-  padding: 0.2rem 0.4rem;
-  border-radius: 2px;
-}
-
-.material-header h4 {
-  font-size: 0.88rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-.material-fields {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.35rem;
-  height: 100%;
-}
-
-.field-row {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  width: 100%;
-}
-
-.field-row label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  white-space: nowrap;
-  min-width: fit-content;
-  flex: 0 0 auto;
-  line-height: 1.2;
-}
-
-.field-row input {
-  flex: 0 0 76px;
-  width: 76px;
-  max-width: 76px;
-  min-width: 50px;
-  height: 25px;
-  margin-left: auto;
-  font-size: 1rem;
-  font-weight: 700;
-  border: 1px solid var(--border-color);
-  border-radius: 2px;
-  text-align: center;
-}
-
-.esmaltado-grid .field-row label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--text-muted);
-  white-space: nowrap;
-  flex: 0 0 auto;
-}
-
-.esmaltado-grid .field-row input {
-  flex: 0 0 76px;
-  width: 76px;
-  max-width: 76px;
-  min-width: 50px;
-  height: 25px;
-  margin-left: auto;
-  font-size: 1rem;
-  font-weight: 700;
-  border: 1px solid var(--border-color);
-}
-
-.esmaltado-grid .sector-side-notes label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--primary-navy);
-}
-
-.esmaltado-grid .sector-side-notes textarea {
-  font-size: 0.9rem;
-  border: 1px solid var(--border-color);
-}
-
-.sector-prensas .prensa-header h4,
-.sector-esmaltado .material-header h4,
-.sector-decorado .material-header h4 {
-  font-size: 0.98rem;
-}
-
-.sector-prensas .mold-card legend {
-  font-size: 0.85rem;
-}
-
-.sector-prensas .mold-center label,
-.sector-prensas .param-item label,
-.sector-prensas .sector-prensa-notes label,
-.sector-esmaltado .field-row label,
-.sector-esmaltado .sector-side-notes label,
-.sector-decorado .field-row label,
-.sector-decorado .sector-side-notes label,
-.sector-hornos .horno-param-item label,
-.sector-hornos .horno-notes label {
-  font-size: 0.85rem;
-}
-
-.sector-prensas .param-item input,
-.sector-prensas .sector-prensa-notes textarea,
-.sector-esmaltado .field-row input,
-.sector-esmaltado .sector-side-notes textarea,
-.sector-decorado .field-row input,
-.sector-decorado .sector-side-notes textarea,
-.sector-hornos .horno-param-item input,
-.sector-hornos .horno-notes textarea {
-  font-size: calc(1rem + 1pt);
-}
-
-.sector-side-notes {
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  padding: 0.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.sector-side-notes label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--primary-navy);
-}
-
-.sector-side-notes textarea {
-  flex: 1;
-  min-height: 75px;
-  resize: none;
-}
-
-/* --------------------------------------------------------------------------
-   SECTOR 3: DECORADO
-   -------------------------------------------------------------------------- */
-.decorado-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.35fr);
-  gap: 0.65rem;
-  padding: 0.45rem;
-  background-color: var(--bg-alt);
-}
-
-.decorado-grid .field-row label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--text-muted);
-  white-space: nowrap;
-  flex: 0 0 auto;
-}
-
-.decorado-grid .field-row input {
-  flex: 0 0 76px;
-  width: 76px;
-  max-width: 76px;
-  min-width: 50px;
-  height: 25px;
-  margin-left: auto;
-  font-size: 1rem;
-  font-weight: 700;
-  border: 1px solid var(--border-color);
-}
-
-.decorado-notes textarea {
-  font-size: 0.9rem;
-  border: 1px solid var(--border-color);
-}
-
-/* --------------------------------------------------------------------------
-   SECTOR 4: ENTRADA DE HORNOS (COMPACTO)
-   -------------------------------------------------------------------------- */
-.hornos-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-  gap: 0.65rem;
-  padding: 0.45rem;
-  background-color: var(--bg-alt);
-}
-
-.horno-params-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  padding: 0.45rem 0.65rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  justify-content: center;
-}
-
-.horno-params-card .field-row input {
-  flex: 0 0 70px;
-  width: 70px;
-  max-width: 70px;
-  height: 24px;
-  margin-left: auto;
-  font-size: 0.95rem;
-  font-weight: 700;
-  border: 1px solid var(--border-color);
-  border-radius: 2px;
-  text-align: center;
-}
-
-.horno-params-card .field-row label {
-  min-width: 135px;
-}
-
-.horno-notes {
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  padding: 0.45rem 0.65rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.horno-notes label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--primary-navy);
-}
-
-.horno-notes textarea {
-  flex: 1;
-  min-height: 60px;
-  height: 60px;
-  resize: none;
-  font-size: 0.95rem;
-  border: 1px solid var(--border-color);
-  padding: 0.35rem 0.5rem;
-}
-
-@media screen and (max-width: 520px) {
   .report-sheet {
-    margin: 0;
-    padding: 0.35rem;
-    gap: 0.35rem;
+    margin: 0.75rem auto 1.75rem;
+    padding: 0 0.6rem;
+    gap: 0.75rem;
   }
 
   .header-main-title {
-    padding: 0.25rem 0.4rem;
-  }
-
-  .company-logo-text {
-    font-size: 0.7rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.65rem 0.9rem;
   }
 
   .sheet-title {
-    font-size: 0.7rem;
+    text-align: left;
+    font-size: 0.9rem;
   }
 
   .header-metadata-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.7rem 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .sector-title-bar {
+    padding: 0.6rem 0.85rem;
+    gap: 0.35rem 0.6rem;
+  }
+
+  .sector-tagline {
+    margin-left: 0;
+    width: 100%;
+    font-size: 0.6rem;
+  }
+
+  .prensas-dual-container,
+  .secadero-layout,
+  .esmaltado-grid,
+  .decorado-grid,
+  .hornos-grid {
+    padding: 0.7rem 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .sector-prensa-notes {
+    margin: 0 0.75rem 0.75rem;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .moldes-grid.molds-3,
+  .moldes-grid.molds-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: none;
+  }
+
+  .params-inline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .burners-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .dryer-chart-box {
+    height: 150px;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .top-action-bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .esmaltado-grid,
+  .decorado-grid,
+  .hornos-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.3rem;
-    padding: 0.3rem 0.4rem;
+  }
+
+  /* En celulares angostos, cada molde cuadrado se ve grande y centrado para tocar cómodo */
+  .moldes-grid.molds-3,
+  .moldes-grid.molds-4 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .mold-card {
+    max-width: 280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .mold-diagram {
+    min-height: 185px;
+    padding: 10px;
+  }
+
+  /* Tamaños táctiles cómodos y 16px para evitar zoom automático en iOS */
+  .meta-field input,
+  .meta-field select,
+  .param-item input,
+  .burner-cell input[type="number"],
+  .field-row input,
+  .mold-corner input,
+  .mold-center input[type="number"],
+  textarea {
+    font-size: 16px;
   }
 
   .meta-field input,
   .meta-field select {
+    height: 38px;
+  }
+
+  .param-item input,
+  .burner-cell input[type="number"],
+  .field-row input {
+    height: 36px;
+  }
+
+  .field-row input {
+    flex: 0 0 105px;
+    width: 105px;
+    max-width: 105px;
+  }
+
+  .mold-corner input,
+  .mold-center input[type="number"] {
     height: 34px;
-    font-size: 0.9rem;
   }
+}
 
-  .moldes-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
-
+@media screen and (max-width: 380px) {
+  .header-metadata-grid,
   .params-inline-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .esmaltado-grid,
-  .decorado-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
-
-  .hornos-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .field-row {
-    gap: 0.4rem;
-  }
-
-  .field-row input,
-  .esmaltado-grid .field-row input,
-  .decorado-grid .field-row input {
-    flex: 1 1 auto;
+  .actions-zone,
+  .actions-zone .btn {
     width: 100%;
-    max-width: 100%;
-    height: 34px;
-    font-size: 1.1rem;
   }
-
-  .field-row label,
-  .esmaltado-grid .field-row label,
-  .decorado-grid .field-row label {
-    font-size: 0.85rem;
-  }
-
-  .horno-params-card .field-row label {
-    min-width: auto;
-  }
-
-  .material-header h4 {
-    font-size: 0.85rem;
-  }
-
-  .mold-diagram {
-    min-height: 140px;
-  }
-
-  .mold-corner input[type="number"],
-  .mold-center input[type="number"] {
-    height: 32px;
-    font-size: 1rem;
-  }
-
-  .sector-side-notes textarea,
-  .horno-notes textarea {
-    min-height: 80px;
-    font-size: 0.9rem;
-  }
-
-  .btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   PIE DE HOJA
-   -------------------------------------------------------------------------- */
-.sheet-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 1.5rem;
-  padding: 0.6rem 0.5rem 0.2rem;
-  border-top: 1px solid var(--border-dark);
-}
-
-.footer-sign-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.sign-line {
-  width: 80%;
-  border-bottom: 1px solid var(--text-muted);
-  height: 18px;
-}
-
-.footer-sign-box span {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  letter-spacing: 0.3px;
-}
-
-.footer-timestamp {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-size: 0.58rem;
-  color: #64748b;
-  margin-top: 0.25rem;
 }
 
 /* ==========================================================================
-   CONFIGURACIÓN DE IMPRESIÓN — REGLA DE ORO: MISMA VISTA QUE PANTALLA
-   Solo se ajusta: ocultar barra, caber en A4, preservar colores.
-   NO se sobreescriben layouts, tamaños de inputs, grids ni proporciones.
+   CONFIGURACIÓN DE IMPRESIÓN / PDF — EXACTAMENTE 2 HOJAS A4 APAISADAS
+   Calibrado al milímetro (alto útil 200mm = 756px por hoja):
+   - Hoja 1 (~675px): Encabezado + Sector 1 (Prensas) + Sector 2 (Secadero)
+   - Hoja 2 (~640px): Sector 3 (Esmaltado) + Sector 4 (Decorado) + Sector 5 (Hornos)
    ========================================================================== */
 @page {
-  size: A4 portrait;
-  margin: 0;
+  size: A4 landscape;
+  margin: 4mm 6mm;
 }
 
 @media print {
-  /* Ocultar barra de acciones */
   .no-print {
     display: none !important;
   }
 
-  /* Preservar colores de fondo en impresión */
   *, *::before, *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Reset de página */
   html, body {
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
+    background-image: none !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
   }
 
-  /* Hoja principal — llenar el alto A4 en 1 página completa */
   .report-sheet {
+    display: block !important;
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
-    box-sizing: border-box !important;
-    height: 297mm !important;
-    min-height: 297mm !important;
-    max-height: 297mm !important;
-    padding: 3.5mm 5mm !important;
-    border: none !important;
-    box-shadow: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    gap: 1.5mm !important;
-    break-inside: avoid-page !important;
-    page-break-inside: avoid !important;
-  }
-
-  .sector-prensas {
-    flex: 1.5 0 auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  .prensas-dual-container {
-    flex: 1 1 auto !important;
-  }
-
-  .moldes-grid {
-    flex: 1 1 auto !important;
-  }
-
-  .mold-card {
-    display: flex !important;
-    flex-direction: column !important;
-    border: none !important;
     padding: 0 !important;
-    margin: 0 !important;
-    background-color: transparent !important;
   }
 
-  .mold-card legend {
-    padding: 0 0 0.8mm 0 !important;
-    font-size: 7.2pt !important;
-    font-weight: 800 !important;
-    color: var(--primary-navy) !important;
-    text-align: center !important;
-    width: 100% !important;
-  }
-
-  .mold-diagram {
-    flex: 1 1 auto !important;
-    min-height: 155px !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr) !important;
-  }
-
-  .mold-corner input,
-  .mold-center input {
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 0 1px !important;
-  }
-
-  .sector-esmaltado {
-    flex: 0 0 auto !important;
-  }
-
-  .sector-decorado {
-    flex: 0 0 auto !important;
-  }
-
-  .sector-esmaltado .field-row input,
-  .sector-decorado .field-row input {
-    flex: 0 0 80px !important;
-    width: 80px !important;
-    max-width: 80px !important;
-    height: 26.5px !important;
-  }
-
-  .sector-hornos {
-    flex: 1.1 0 auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  .hornos-grid {
-    flex: 1 1 auto !important;
-  }
-
-  .horno-notes textarea {
-    height: 100% !important;
-    min-height: 50px !important;
-  }
-
-  .sector-side-notes textarea,
-  .decorado-notes textarea {
-    height: 100% !important;
-  }
-
-  /* Evitar saltos de página dentro de sectores */
-  .sector-block,
   .report-header,
-  .sheet-footer {
+  .sector-block {
+    display: block !important;
+    margin-bottom: 2.5mm !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
-  /* Textareas: quitar resize en impresión */
+  /* Salto limpio y exacto: Hoja 2 arranca en Sector 3 (Esmaltado) */
+  .sector-esmaltado {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  /* ---- HOJA 1: ENCABEZADO ---- */
+  .header-main-title {
+    padding: 4px 12px !important;
+  }
+
+  .sheet-title {
+    font-size: 0.92rem !important;
+  }
+
+  .header-metadata-grid {
+    padding: 5px 10px !important;
+    gap: 8px !important;
+  }
+
+  .meta-field {
+    gap: 2px !important;
+  }
+
+  .meta-field label {
+    font-size: 0.58rem !important;
+  }
+
+  .meta-field input,
+  .meta-field select {
+    height: 22px !important;
+    padding: 1px 6px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* ---- TÍTULOS DE SECTORES ---- */
+  .sector-title-bar {
+    padding: 4px 12px !important;
+    background: var(--ink) !important;
+    color: #ffffff !important;
+  }
+
+  .sector-title {
+    color: #ffffff !important;
+    font-size: 0.82rem !important;
+  }
+
+  .sector-number {
+    background: var(--accent) !important;
+    padding: 1px 6px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .sector-tagline {
+    color: #cbd5e1 !important;
+    font-size: 0.6rem !important;
+  }
+
+  /* ---- HOJA 1: SECTOR 1 PRENSAS ---- */
+  .prensas-dual-container {
+    padding: 6px 10px !important;
+    gap: 10px !important;
+  }
+
+  .prensa-card {
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .prensa-header {
+    padding: 3px 8px !important;
+    border-radius: 4px !important;
+  }
+
+  .prensa-header h4 {
+    font-size: 0.8rem !important;
+  }
+
+  .moldes-grid.molds-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 0 !important;
+  }
+
+  /* En impresión apaisada, 4 moldes van en 1 sola fila limpia de 4 columnas
+     para mantener la misma altura exacta que 3 moldes y no desbordar la Hoja 1 */
+  .moldes-grid.molds-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .mold-card {
+    gap: 2px !important;
+  }
+
+  .mold-card legend {
+    font-size: 0.68rem !important;
+    padding: 0 0 2px 0 !important;
+  }
+
+  .mold-diagram {
+    aspect-ratio: auto !important;
+    min-height: 146px !important;
+    padding: 6px !important;
+    border: 1.8px solid var(--tile-border) !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+  }
+
+  .report-sheet.is-4-molds .mold-diagram {
+    min-height: 146px !important;
+    padding: 4px !important;
+  }
+
+  .mold-corner input {
+    height: 24px !important;
+    font-size: 0.94rem !important;
+    padding: 0 2px !important;
+  }
+
+  .mold-center {
+    gap: 5px !important;
+    padding: 2px 3px !important;
+  }
+
+  .core-label {
+    font-size: 0.6rem !important;
+  }
+
+  .mold-center input[type="number"] {
+    height: 23px !important;
+    font-size: 0.92rem !important;
+    padding: 0 2px !important;
+  }
+
+  .report-sheet.is-4-molds .mold-corner input,
+  .report-sheet.is-4-molds .mold-center input[type="number"] {
+    height: 22px !important;
+    font-size: 0.84rem !important;
+  }
+
+  .mold-arrow {
+    font-size: 1rem !important;
+  }
+
+  .general-params-block {
+    padding: 6px 8px !important;
+    border-radius: 5px !important;
+  }
+
+  .sub-block-title {
+    margin-bottom: 4px !important;
+    font-size: 0.6rem !important;
+  }
+
+  .params-inline-grid {
+    gap: 6px !important;
+  }
+
+  .param-item {
+    padding: 4px 6px !important;
+    gap: 2px !important;
+    border-radius: 4px !important;
+  }
+
+  .param-item label {
+    font-size: 0.64rem !important;
+  }
+
+  .param-item input {
+    height: 23px !important;
+    font-size: 0.88rem !important;
+  }
+
+  .sector-prensa-notes {
+    margin: 0 10px 7px !important;
+    padding: 5px 8px !important;
+    gap: 3px !important;
+    border-radius: 5px !important;
+  }
+
+  .sector-prensa-notes label {
+    font-size: 0.62rem !important;
+  }
+
+  .sector-prensa-notes textarea {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 3px 6px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* ---- HOJA 1: SECTOR 2 SECADERO ---- */
+  .secadero-layout {
+    padding: 7px 10px !important;
+    gap: 10px !important;
+  }
+
+  .secadero-curve-panel,
+  .secadero-cycle-panel {
+    padding: 7px 9px !important;
+    gap: 6px !important;
+    border-radius: 6px !important;
+  }
+
+  .secadero-panel-head {
+    padding-bottom: 4px !important;
+  }
+
+  .sub-block-title-inline {
+    font-size: 0.66rem !important;
+  }
+
+  .dryer-chart-box {
+    height: 130px !important;
+  }
+
+  .burners-grid {
+    gap: 6px !important;
+  }
+
+  .burner-cell {
+    padding: 4px 3px !important;
+    gap: 2px !important;
+  }
+
+  .burner-id {
+    font-size: 0.66rem !important;
+  }
+
+  .burner-cell input[type="number"] {
+    height: 25px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .secadero-cycle-panel .material-header {
+    padding: 4px 8px !important;
+  }
+
+  .secadero-cycle-panel .material-header h4 {
+    font-size: 0.78rem !important;
+  }
+
+  .secadero-cycle-fields {
+    gap: 5px !important;
+  }
+
+  .secadero-cycle-fields .field-row {
+    padding: 3px 7px !important;
+  }
+
+  .secadero-cycle-fields .field-row label {
+    font-size: 0.76rem !important;
+  }
+
+  .secadero-cycle-fields .field-row input {
+    height: 24px !important;
+    width: 76px !important;
+    flex: 0 0 76px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .secadero-obs-box {
+    margin-top: 3px !important;
+    padding-top: 5px !important;
+    gap: 3px !important;
+  }
+
+  .secadero-obs-box label {
+    font-size: 0.62rem !important;
+  }
+
+  .secadero-obs-box textarea {
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 3px 6px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* ---- HOJA 2: ESMALTADO, DECORADO Y ENTRADA DE HORNOS ---- */
+  .sector-esmaltado,
+  .sector-decorado,
+  .sector-hornos {
+    margin-bottom: 4mm !important;
+  }
+
+  .esmaltado-grid,
+  .decorado-grid,
+  .hornos-grid {
+    padding: 12px 14px !important;
+    gap: 12px !important;
+  }
+
+  .sector-esmaltado .material-card,
+  .sector-decorado .material-card,
+  .sector-hornos .horno-params-card,
+  .sector-esmaltado .sector-side-notes,
+  .sector-decorado .sector-side-notes,
+  .sector-hornos .sector-side-notes {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: 6px !important;
+  }
+
+  .sector-esmaltado .material-header,
+  .sector-decorado .material-header {
+    padding: 5px 10px !important;
+  }
+
+  .sector-esmaltado .field-row,
+  .sector-decorado .field-row,
+  .sector-hornos .field-row {
+    padding: 4px 8px !important;
+  }
+
+  .sector-esmaltado .field-row label,
+  .sector-decorado .field-row label,
+  .sector-hornos .field-row label {
+    font-size: 0.84rem !important;
+  }
+
+  .sector-esmaltado .field-row input,
+  .sector-decorado .field-row input,
+  .sector-hornos .field-row input {
+    flex: 0 0 88px !important;
+    width: 88px !important;
+    max-width: 88px !important;
+    height: 27px !important;
+    font-size: 0.96rem !important;
+  }
+
+  .sector-esmaltado .sector-side-notes textarea,
+  .sector-decorado .sector-side-notes textarea,
+  .sector-hornos .sector-side-notes textarea {
+    min-height: 92px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .sheet-footer {
+    display: block !important;
+    padding: 4px 0 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
   textarea {
     resize: none !important;
   }

@@ -3,45 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>REPORTE DE PROCESOS</title>
-    <meta name="description" content="Digital sheet for logging industrial production parameters for ceramic manufacturing." />
-    <meta property="og:title" content="Industrial Process Report" />
-    <meta property="og:description" content="Digital sheet for logging industrial production parameters for ceramic manufacturing." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="./styles.css?v=36" />
+    <title>Reporte Ejecutivo de Procesos · Planta Cerámica San Juan</title>
+    <meta name="description" content="Aplicación web ejecutiva para control diario de parámetros de proceso en planta cerámica." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=48" />
   </head>
   <body>
-    <!-- BARRA SUPERIOR DE ACCIONES (SOLO PANTALLA) -->
+    <!-- BARRA SUPERIOR TIPO APP WEB (SOLO PANTALLA) -->
     <header class="top-action-bar no-print">
-      <img class="brand-logo" src="./imagen/sanlorenzo-header.png" alt="Cerámica San Lorenzo" />
+      <div class="brand-cluster">
+        <img class="brand-logo" src="./imagen/sanlorenzo-header.png" alt="Cerámica San Lorenzo" />
+      </div>
+
       <div class="actions-zone">
-        <button type="button" id="btn-print" class="btn btn-primary" title="Abrir diálogo para imprimir o Guardar como PDF en 1 hoja A4">
-          Imprimir / Guardar PDF (A4)
+        <button type="button" id="btn-print" class="btn btn-primary" title="Imprimir o Guardar como PDF en 1 hoja A4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/>
+            <rect x="6" y="14" width="12" height="8" rx="1"/>
+          </svg>
+          <span>Imprimir / Guardar PDF (A4)</span>
         </button>
       </div>
     </header>
 
-    <!-- CONTENEDOR PRINCIPAL DEL INFORME -->
-    <main class="report-sheet">
-      <!-- 1. ENCABEZADO GENERAL DEL INFORME -->
+    <!-- CONTENEDOR PRINCIPAL DE LA APP / HOJA A4 -->
+    <main class="report-sheet" id="report-sheet" data-shape="square">
+      <!-- 1. ENCABEZADO EJECUTIVO -->
       <section class="report-header">
         <div class="header-main-title">
           <div class="company-logo-text">
             <span class="logo-symbol">■</span>
-            <span class="logo-name">PLANTA CERAMICA SAN JUAN</span>
+            <span class="logo-name">PLANTA CERÁMICA SAN JUAN</span>
           </div>
           <h2 class="sheet-title">INFORME DIARIO DE PARÁMETROS DE PROCESO</h2>
-          <span class="sheet-subtitle">SEGUIMIENTO OPERATIVO — HOJA DIARIA</span>
+          <span class="sheet-subtitle">SEGUIMIENTO OPERATIVO · HOJA DIARIA</span>
         </div>
 
         <div class="header-metadata-grid">
           <div class="meta-field">
-            <label for="meta-fecha">FECHA:</label>
+            <label for="meta-fecha">FECHA</label>
             <input type="date" id="meta-fecha" name="fecha" />
           </div>
           <div class="meta-field">
-            <label for="meta-turno">TURNO:</label>
+            <label for="meta-turno">TURNO</label>
             <select id="meta-turno" name="turno">
               <option value=""></option>
               <option value="Turno Mañana">Turno Mañana</option>
@@ -50,29 +60,35 @@
             </select>
           </div>
           <div class="meta-field">
-            <label for="meta-linea">LÍNEA DE PRODUCCIÓN:</label>
+            <label for="meta-linea">LÍNEA DE PRODUCCIÓN</label>
             <input type="text" id="meta-linea" name="linea" />
           </div>
           <div class="meta-field">
-            <label for="meta-producto">PRODUCTO:</label>
+            <label for="meta-producto">PRODUCTO</label>
             <input type="text" id="meta-producto" name="producto" />
           </div>
           <div class="meta-field">
-            <label for="meta-formato">FORMATO:</label>
-            <input type="text" id="meta-formato" name="formato" />
+            <label for="meta-formato">FORMATO DE PRODUCTO</label>
+            <select id="meta-formato" name="formato">
+              <option value="45x45">45 × 45 cm (3 moldes)</option>
+              <option value="33x45">33 × 45 cm (4 moldes)</option>
+              <option value="33x33">33 × 33 cm (4 moldes)</option>
+            </select>
           </div>
           <div class="meta-field">
-            <label for="meta-humedad">HUMEDAD %:</label>
+            <label for="meta-humedad">HUMEDAD (%)</label>
             <input type="text" id="meta-humedad" name="humedad" />
           </div>
         </div>
       </section>
 
-      <!-- 2. SECTOR 1: PRENSAS (PRENSA 1 Y PRENSA 2 COMPARATIVO SIMULTÁNEO) -->
-      <section class="sector-block sector-prensas">
+      <!-- 2. SECTOR 1: PRENSAS -->
+      <section class="sector-block sector-prensas" id="sec-prensas">
         <div class="sector-title-bar">
-          <span class="sector-number">1</span>
-          <h3 class="sector-title">SECTOR PRENSAS</h3>
+          <div class="sector-title-left">
+            <span class="sector-number">1</span>
+            <h3 class="sector-title">SECTOR PRENSAS</h3>
+          </div>
           <span class="sector-tagline">CONTROL DE BIZCOCHO EN CRUDO Y PARÁMETROS DE PRENSAS</span>
         </div>
 
@@ -83,44 +99,124 @@
               <h4>PRENSA 1</h4>
             </div>
 
-            <div class="moldes-grid">
+            <div class="moldes-grid molds-3" id="p1-moldes-grid">
+              <!-- MOLDE 1 -->
               <fieldset class="mold-card">
-                <legend>MOLDE 1</legend>
-                <div class="mold-diagram" aria-label="Molde cuadrado con espesores en sus cuatro vértices">
-                  <label class="mold-corner corner-top-left"><span>Sup. izq.</span><input type="number" step="any" id="p1-m1-e1" aria-label="Molde 1, espesor superior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-top-right"><span>Sup. der.</span><input type="number" step="any" id="p1-m1-e2" aria-label="Molde 1, espesor superior derecho (mm)" /></label>
+                <legend><span class="mold-name">MOLDE 1</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 1 Molde 1">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p1-m1-e1" aria-label="Prensa 1 Molde 1, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p1-m1-e2" aria-label="Prensa 1 Molde 1, espesor superior derecho" />
+                  </label>
                   <div class="mold-center">
-                    <label>PESO<input type="number" step="any" id="p1-m1-peso" aria-label="Molde 1, peso en gramos" /></label>
-                    <label>RX<input type="number" step="any" id="p1-m1-rx" aria-label="Molde 1, resistencia RX en kilogramos por centímetro cuadrado" /></label>
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p1-m1-peso" aria-label="Prensa 1 Molde 1, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p1-m1-rx" aria-label="Prensa 1 Molde 1, resistencia RX" />
+                    </label>
                   </div>
-                  <label class="mold-corner corner-bottom-left"><span>Inf. izq.</span><input type="number" step="any" id="p1-m1-e4" aria-label="Molde 1, espesor inferior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-bottom-right"><span>Inf. der.</span><input type="number" step="any" id="p1-m1-e3" aria-label="Molde 1, espesor inferior derecho (mm)" /></label>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p1-m1-e4" aria-label="Prensa 1 Molde 1, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p1-m1-e3" aria-label="Prensa 1 Molde 1, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
                 </div>
               </fieldset>
+
+              <!-- MOLDE 2 -->
               <fieldset class="mold-card">
-                <legend>MOLDE 2</legend>
-                <div class="mold-diagram" aria-label="Molde cuadrado con espesores en sus cuatro vértices">
-                  <label class="mold-corner corner-top-left"><span>Sup. izq.</span><input type="number" step="any" id="p1-m2-e1" aria-label="Molde 2, espesor superior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-top-right"><span>Sup. der.</span><input type="number" step="any" id="p1-m2-e2" aria-label="Molde 2, espesor superior derecho (mm)" /></label>
+                <legend><span class="mold-name">MOLDE 2</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 1 Molde 2">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p1-m2-e1" aria-label="Prensa 1 Molde 2, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p1-m2-e2" aria-label="Prensa 1 Molde 2, espesor superior derecho" />
+                  </label>
                   <div class="mold-center">
-                    <label>PESO<input type="number" step="any" id="p1-m2-peso" aria-label="Molde 2, peso en gramos" /></label>
-                    <label>RX<input type="number" step="any" id="p1-m2-rx" aria-label="Molde 2, resistencia RX en kilogramos por centímetro cuadrado" /></label>
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p1-m2-peso" aria-label="Prensa 1 Molde 2, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p1-m2-rx" aria-label="Prensa 1 Molde 2, resistencia RX" />
+                    </label>
                   </div>
-                  <label class="mold-corner corner-bottom-left"><span>Inf. izq.</span><input type="number" step="any" id="p1-m2-e4" aria-label="Molde 2, espesor inferior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-bottom-right"><span>Inf. der.</span><input type="number" step="any" id="p1-m2-e3" aria-label="Molde 2, espesor inferior derecho (mm)" /></label>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p1-m2-e4" aria-label="Prensa 1 Molde 2, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p1-m2-e3" aria-label="Prensa 1 Molde 2, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
                 </div>
               </fieldset>
+
+              <!-- MOLDE 3 -->
               <fieldset class="mold-card">
-                <legend>MOLDE 3</legend>
-                <div class="mold-diagram" aria-label="Molde cuadrado con espesores en sus cuatro vértices">
-                  <label class="mold-corner corner-top-left"><span>Sup. izq.</span><input type="number" step="any" id="p1-m3-e1" aria-label="Molde 3, espesor superior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-top-right"><span>Sup. der.</span><input type="number" step="any" id="p1-m3-e2" aria-label="Molde 3, espesor superior derecho (mm)" /></label>
+                <legend><span class="mold-name">MOLDE 3</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 1 Molde 3">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p1-m3-e1" aria-label="Prensa 1 Molde 3, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p1-m3-e2" aria-label="Prensa 1 Molde 3, espesor superior derecho" />
+                  </label>
                   <div class="mold-center">
-                    <label>PESO<input type="number" step="any" id="p1-m3-peso" aria-label="Molde 3, peso en gramos" /></label>
-                    <label>RX<input type="number" step="any" id="p1-m3-rx" aria-label="Molde 3, resistencia RX en kilogramos por centímetro cuadrado" /></label>
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p1-m3-peso" aria-label="Prensa 1 Molde 3, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p1-m3-rx" aria-label="Prensa 1 Molde 3, resistencia RX" />
+                    </label>
                   </div>
-                  <label class="mold-corner corner-bottom-left"><span>Inf. izq.</span><input type="number" step="any" id="p1-m3-e4" aria-label="Molde 3, espesor inferior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-bottom-right"><span>Inf. der.</span><input type="number" step="any" id="p1-m3-e3" aria-label="Molde 3, espesor inferior derecho (mm)" /></label>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p1-m3-e4" aria-label="Prensa 1 Molde 3, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p1-m3-e3" aria-label="Prensa 1 Molde 3, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
+                </div>
+              </fieldset>
+
+              <!-- MOLDE 4 (Activo en 33x45 y 33x33) -->
+              <fieldset class="mold-card mold-4-only">
+                <legend><span class="mold-name">MOLDE 4</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 1 Molde 4">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p1-m4-e1" aria-label="Prensa 1 Molde 4, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p1-m4-e2" aria-label="Prensa 1 Molde 4, espesor superior derecho" />
+                  </label>
+                  <div class="mold-center">
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p1-m4-peso" aria-label="Prensa 1 Molde 4, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p1-m4-rx" aria-label="Prensa 1 Molde 4, resistencia RX" />
+                    </label>
+                  </div>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p1-m4-e4" aria-label="Prensa 1 Molde 4, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p1-m4-e3" aria-label="Prensa 1 Molde 4, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
                 </div>
               </fieldset>
             </div>
@@ -162,44 +258,124 @@
               <h4>PRENSA 2</h4>
             </div>
 
-            <div class="moldes-grid">
+            <div class="moldes-grid molds-3" id="p2-moldes-grid">
+              <!-- MOLDE 1 -->
               <fieldset class="mold-card">
-                <legend>MOLDE 1</legend>
-                <div class="mold-diagram" aria-label="Molde cuadrado con espesores en sus cuatro vértices">
-                  <label class="mold-corner corner-top-left"><span>Sup. izq.</span><input type="number" step="any" id="p2-m1-e1" aria-label="Molde 1, espesor superior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-top-right"><span>Sup. der.</span><input type="number" step="any" id="p2-m1-e2" aria-label="Molde 1, espesor superior derecho (mm)" /></label>
+                <legend><span class="mold-name">MOLDE 1</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 2 Molde 1">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p2-m1-e1" aria-label="Prensa 2 Molde 1, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p2-m1-e2" aria-label="Prensa 2 Molde 1, espesor superior derecho" />
+                  </label>
                   <div class="mold-center">
-                    <label>PESO<input type="number" step="any" id="p2-m1-peso" aria-label="Molde 1, peso en gramos" /></label>
-                    <label>RX<input type="number" step="any" id="p2-m1-rx" aria-label="Molde 1, resistencia RX en kilogramos por centímetro cuadrado" /></label>
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p2-m1-peso" aria-label="Prensa 2 Molde 1, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p2-m1-rx" aria-label="Prensa 2 Molde 1, resistencia RX" />
+                    </label>
                   </div>
-                  <label class="mold-corner corner-bottom-left"><span>Inf. izq.</span><input type="number" step="any" id="p2-m1-e4" aria-label="Molde 1, espesor inferior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-bottom-right"><span>Inf. der.</span><input type="number" step="any" id="p2-m1-e3" aria-label="Molde 1, espesor inferior derecho (mm)" /></label>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p2-m1-e4" aria-label="Prensa 2 Molde 1, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p2-m1-e3" aria-label="Prensa 2 Molde 1, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
                 </div>
               </fieldset>
+
+              <!-- MOLDE 2 -->
               <fieldset class="mold-card">
-                <legend>MOLDE 2</legend>
-                <div class="mold-diagram" aria-label="Molde cuadrado con espesores en sus cuatro vértices">
-                  <label class="mold-corner corner-top-left"><span>Sup. izq.</span><input type="number" step="any" id="p2-m2-e1" aria-label="Molde 2, espesor superior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-top-right"><span>Sup. der.</span><input type="number" step="any" id="p2-m2-e2" aria-label="Molde 2, espesor superior derecho (mm)" /></label>
+                <legend><span class="mold-name">MOLDE 2</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 2 Molde 2">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p2-m2-e1" aria-label="Prensa 2 Molde 2, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p2-m2-e2" aria-label="Prensa 2 Molde 2, espesor superior derecho" />
+                  </label>
                   <div class="mold-center">
-                    <label>PESO<input type="number" step="any" id="p2-m2-peso" aria-label="Molde 2, peso en gramos" /></label>
-                    <label>RX<input type="number" step="any" id="p2-m2-rx" aria-label="Molde 2, resistencia RX en kilogramos por centímetro cuadrado" /></label>
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p2-m2-peso" aria-label="Prensa 2 Molde 2, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p2-m2-rx" aria-label="Prensa 2 Molde 2, resistencia RX" />
+                    </label>
                   </div>
-                  <label class="mold-corner corner-bottom-left"><span>Inf. izq.</span><input type="number" step="any" id="p2-m2-e4" aria-label="Molde 2, espesor inferior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-bottom-right"><span>Inf. der.</span><input type="number" step="any" id="p2-m2-e3" aria-label="Molde 2, espesor inferior derecho (mm)" /></label>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p2-m2-e4" aria-label="Prensa 2 Molde 2, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p2-m2-e3" aria-label="Prensa 2 Molde 2, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
                 </div>
               </fieldset>
+
+              <!-- MOLDE 3 -->
               <fieldset class="mold-card">
-                <legend>MOLDE 3</legend>
-                <div class="mold-diagram" aria-label="Molde cuadrado con espesores en sus cuatro vértices">
-                  <label class="mold-corner corner-top-left"><span>Sup. izq.</span><input type="number" step="any" id="p2-m3-e1" aria-label="Molde 3, espesor superior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-top-right"><span>Sup. der.</span><input type="number" step="any" id="p2-m3-e2" aria-label="Molde 3, espesor superior derecho (mm)" /></label>
+                <legend><span class="mold-name">MOLDE 3</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 2 Molde 3">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p2-m3-e1" aria-label="Prensa 2 Molde 3, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p2-m3-e2" aria-label="Prensa 2 Molde 3, espesor superior derecho" />
+                  </label>
                   <div class="mold-center">
-                    <label>PESO<input type="number" step="any" id="p2-m3-peso" aria-label="Molde 3, peso en gramos" /></label>
-                    <label>RX<input type="number" step="any" id="p2-m3-rx" aria-label="Molde 3, resistencia RX en kilogramos por centímetro cuadrado" /></label>
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p2-m3-peso" aria-label="Prensa 2 Molde 3, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p2-m3-rx" aria-label="Prensa 2 Molde 3, resistencia RX" />
+                    </label>
                   </div>
-                  <label class="mold-corner corner-bottom-left"><span>Inf. izq.</span><input type="number" step="any" id="p2-m3-e4" aria-label="Molde 3, espesor inferior izquierdo (mm)" /></label>
-                  <label class="mold-corner corner-bottom-right"><span>Inf. der.</span><input type="number" step="any" id="p2-m3-e3" aria-label="Molde 3, espesor inferior derecho (mm)" /></label>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p2-m3-e4" aria-label="Prensa 2 Molde 3, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p2-m3-e3" aria-label="Prensa 2 Molde 3, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
+                </div>
+              </fieldset>
+
+              <!-- MOLDE 4 (Activo en 33x45 y 33x33) -->
+              <fieldset class="mold-card mold-4-only">
+                <legend><span class="mold-name">MOLDE 4</span></legend>
+                <div class="mold-diagram" aria-label="Prensa 2 Molde 4">
+                  <label class="mold-corner corner-top-left">
+                    <input type="number" step="any" id="p2-m4-e1" aria-label="Prensa 2 Molde 4, espesor superior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-top-right">
+                    <input type="number" step="any" id="p2-m4-e2" aria-label="Prensa 2 Molde 4, espesor superior derecho" />
+                  </label>
+                  <div class="mold-center">
+                    <label class="core-field">
+                      <span class="core-label">PESO</span>
+                      <input type="number" step="any" id="p2-m4-peso" aria-label="Prensa 2 Molde 4, peso en gramos" />
+                    </label>
+                    <label class="core-field">
+                      <span class="core-label">RX</span>
+                      <input type="number" step="any" id="p2-m4-rx" aria-label="Prensa 2 Molde 4, resistencia RX" />
+                    </label>
+                  </div>
+                  <label class="mold-corner corner-bottom-left">
+                    <input type="number" step="any" id="p2-m4-e4" aria-label="Prensa 2 Molde 4, espesor inferior izquierdo" />
+                  </label>
+                  <label class="mold-corner corner-bottom-right">
+                    <input type="number" step="any" id="p2-m4-e3" aria-label="Prensa 2 Molde 4, espesor inferior derecho" />
+                  </label>
+                  <span class="mold-arrow" aria-hidden="true">↓</span>
                 </div>
               </fieldset>
             </div>
@@ -242,16 +418,101 @@
         </div>
       </section>
 
-      <!-- 3. SECTOR 2: ESMALTADO -->
-      <section class="sector-block sector-esmaltado">
+      <!-- 3. SECTOR 2: SECADERO (CURVA DE 8 QUEMADORES + CICLO DE SECADERO) -->
+      <section class="sector-block sector-secadero" id="sec-secadero">
         <div class="sector-title-bar">
-          <span class="sector-number">2</span>
-          <h3 class="sector-title">SECTOR ESMALTADO</h3>
+          <div class="sector-title-left">
+            <span class="sector-number">2</span>
+            <h3 class="sector-title">SECTOR SECADERO</h3>
+          </div>
+          <span class="sector-tagline">CURVA DE TEMPERATURA DE QUEMADORES (Q1 — Q8) Y CICLO DE SECADERO</span>
+        </div>
+
+        <div class="secadero-layout">
+          <!-- Panel Izquierdo: Gráfica de curva + 8 quemadores alineados -->
+          <div class="secadero-curve-panel">
+            <div class="secadero-panel-head">
+              <span class="sub-block-title-inline">CURVA DE SECADERO · TEMPERATURAS QUEMADORES (°C)</span>
+            </div>
+
+            <div class="dryer-chart-box">
+              <svg id="dryer-curve-svg" viewBox="0 0 680 132" preserveAspectRatio="none" aria-label="Gráfica de curva térmica de los 8 quemadores del secadero"></svg>
+            </div>
+
+            <div class="burners-grid" aria-label="Registro de temperaturas de los 8 quemadores">
+              <label class="burner-cell">
+                <span class="burner-id">Q1</span>
+                <input type="number" step="any" id="sec-q1" placeholder="°C" />
+              </label>
+              <label class="burner-cell">
+                <span class="burner-id">Q2</span>
+                <input type="number" step="any" id="sec-q2" placeholder="°C" />
+              </label>
+              <label class="burner-cell">
+                <span class="burner-id">Q3</span>
+                <input type="number" step="any" id="sec-q3" placeholder="°C" />
+              </label>
+              <label class="burner-cell">
+                <span class="burner-id">Q4</span>
+                <input type="number" step="any" id="sec-q4" placeholder="°C" />
+              </label>
+              <label class="burner-cell">
+                <span class="burner-id">Q5</span>
+                <input type="number" step="any" id="sec-q5" placeholder="°C" />
+              </label>
+              <label class="burner-cell">
+                <span class="burner-id">Q6</span>
+                <input type="number" step="any" id="sec-q6" placeholder="°C" />
+              </label>
+              <label class="burner-cell">
+                <span class="burner-id">Q7</span>
+                <input type="number" step="any" id="sec-q7" placeholder="°C" />
+              </label>
+              <label class="burner-cell">
+                <span class="burner-id">Q8</span>
+                <input type="number" step="any" id="sec-q8" placeholder="°C" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Panel Derecho: Ciclo de secadero y observaciones -->
+          <div class="secadero-cycle-panel">
+            <div class="material-header">
+              <h4>CICLO DE SECADERO</h4>
+            </div>
+            <div class="secadero-cycle-fields">
+              <div class="field-row">
+                <label for="sec-ciclo">Ciclo de secadero (min):</label>
+                <input type="number" min="0" step="any" id="sec-ciclo" />
+              </div>
+              <div class="field-row">
+                <label for="sec-temp-salida">T° Salida (°C):</label>
+                <input type="number" step="any" id="sec-temp-salida" />
+              </div>
+              <div class="field-row">
+                <label for="sec-humedad-salida">Humedad salida (%):</label>
+                <input type="number" min="0" step="any" id="sec-humedad-salida" />
+              </div>
+            </div>
+            <div class="secadero-obs-box">
+              <label for="sec-obs">Observaciones de secadero:</label>
+              <textarea id="sec-obs" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SECTOR 3: ESMALTADO -->
+      <section class="sector-block sector-esmaltado" id="sec-esmaltado">
+        <div class="sector-title-bar">
+          <div class="sector-title-left">
+            <span class="sector-number">3</span>
+            <h3 class="sector-title">SECTOR ESMALTADO</h3>
+          </div>
           <span class="sector-tagline">CONTROL DE APLICACIÓN DE AGUA, ENGOBE Y BASE</span>
         </div>
 
         <div class="esmaltado-grid">
-          <!-- Agua -->
           <div class="material-card">
             <div class="material-header">
               <h4>AGUA</h4>
@@ -268,7 +529,6 @@
             </div>
           </div>
 
-          <!-- Engobe -->
           <div class="material-card">
             <div class="material-header">
               <h4>ENGOBE</h4>
@@ -289,7 +549,6 @@
             </div>
           </div>
 
-          <!-- Esmalte Base -->
           <div class="material-card">
             <div class="material-header">
               <h4>ESMALTE BASE</h4>
@@ -310,7 +569,6 @@
             </div>
           </div>
 
-          <!-- Observaciones Esmaltado -->
           <div class="sector-side-notes">
             <label for="esm-obs">Novedades y Observaciones de Esmaltado:</label>
             <textarea id="esm-obs" rows="3"></textarea>
@@ -318,16 +576,17 @@
         </div>
       </section>
 
-      <!-- 4. SECTOR 3: DECORADO -->
-      <section class="sector-block sector-decorado">
+      <!-- 5. SECTOR 4: DECORADO -->
+      <section class="sector-block sector-decorado" id="sec-decorado">
         <div class="sector-title-bar">
-          <span class="sector-number">3</span>
-          <h3 class="sector-title">SECTOR DECORADO</h3>
+          <div class="sector-title-left">
+            <span class="sector-number">4</span>
+            <h3 class="sector-title">SECTOR DECORADO</h3>
+          </div>
           <span class="sector-tagline">CONTROL DE ROTOCOLOR, KERAJET Y CABINA DE DISCOS</span>
         </div>
 
         <div class="decorado-grid">
-          <!-- Rotocolor -->
           <div class="material-card">
             <div class="material-header">
               <h4>ROTOCOLOR</h4>
@@ -352,7 +611,6 @@
             </div>
           </div>
 
-          <!-- Kerajet -->
           <div class="material-card">
             <div class="material-header">
               <h4>KERAJET</h4>
@@ -377,7 +635,6 @@
             </div>
           </div>
 
-          <!-- Cabina de Discos -->
           <div class="material-card">
             <div class="material-header">
               <h4>CABINA DE DISCOS</h4>
@@ -402,7 +659,6 @@
             </div>
           </div>
 
-          <!-- Observaciones Decorado -->
           <div class="sector-side-notes decorado-notes">
             <label for="dec-obs">Novedades y Observaciones de Decorado:</label>
             <textarea id="dec-obs" rows="4"></textarea>
@@ -410,27 +666,31 @@
         </div>
       </section>
 
-      <!-- 5. SECTOR 4: ENTRADA DE HORNOS -->
-      <section class="sector-block sector-hornos">
+      <!-- 6. SECTOR 5: ENTRADA DE HORNOS -->
+      <section class="sector-block sector-hornos" id="sec-hornos">
         <div class="sector-title-bar">
-          <span class="sector-number">4</span>
-          <h3 class="sector-title">SECTOR ENTRADA DE HORNOS</h3>
+          <div class="sector-title-left">
+            <span class="sector-number">5</span>
+            <h3 class="sector-title">SECTOR ENTRADA DE HORNOS</h3>
+          </div>
           <span class="sector-tagline">REGISTRO DE VACÍOS, STOCK EN BOXES Y CICLO DEL HORNO</span>
         </div>
 
         <div class="hornos-grid">
           <div class="horno-params-card">
-            <div class="field-row">
-              <label for="horno-vacios-minutos">Minutos de vacíos:</label>
-              <input type="number" min="0" step="any" id="horno-vacios-minutos" />
-            </div>
-            <div class="field-row">
-              <label for="horno-pisos-stock-boxes">Pisos stock boxes:</label>
-              <input type="number" min="0" step="1" id="horno-pisos-stock-boxes" />
-            </div>
-            <div class="field-row">
-              <label for="horno-ciclo">Ciclo de horno:</label>
-              <input type="number" min="0" step="any" id="horno-ciclo" />
+            <div class="horno-fields-wrap">
+              <div class="field-row">
+                <label for="horno-vacios-minutos">Minutos de vacíos:</label>
+                <input type="number" min="0" step="any" id="horno-vacios-minutos" />
+              </div>
+              <div class="field-row">
+                <label for="horno-pisos-stock-boxes">Pisos stock boxes:</label>
+                <input type="number" min="0" step="1" id="horno-pisos-stock-boxes" />
+              </div>
+              <div class="field-row">
+                <label for="horno-ciclo">Ciclo de horno:</label>
+                <input type="number" min="0" step="any" id="horno-ciclo" />
+              </div>
             </div>
           </div>
 
@@ -441,7 +701,7 @@
         </div>
       </section>
 
-      <!-- PIE DE HOJA IMPRESO (SOLO VISIBLE EN IMPRESIÓN O SCREENSHOT) -->
+      <!-- PIE DE HOJA -->
       <footer class="sheet-footer">
         <div class="footer-timestamp">
           <span>DMBE Systems · Copyright © 2026 · by Sebastian Albeiro</span>
